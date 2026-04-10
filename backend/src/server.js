@@ -6,8 +6,6 @@ async function startServer() {
   await connectDatabase(env.mongoUri);
 
   const app = createApp({
-    adminEmail: env.adminEmail,
-    adminPassword: env.adminPassword,
     adminJwtSecret: env.adminJwtSecret,
     clientOrigin: env.clientOrigin,
   });

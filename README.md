@@ -10,7 +10,7 @@ This project is now a MERN-style full stack app:
 
 - Backend API with MongoDB persistence
   - `POST /api/contact-messages` (public)
-  - `POST /api/admin/login` (admin auth)
+  - `POST /api/admin/login` (admin auth from MongoDB)
   - `GET /api/contact-messages/admin` (JWT protected)
   - `GET /api/health`
 - Reusable frontend contact form connected to backend
@@ -37,10 +37,16 @@ cp backend/.env.example backend/.env
 Then update values in `backend/.env`:
 
 - `MONGO_URI`: your MongoDB connection string
-- `ADMIN_EMAIL`: admin login email
-- `ADMIN_PASSWORD`: admin login password
 - `ADMIN_JWT_SECRET`: secure random secret used to sign admin JWT
 - `CLIENT_ORIGIN`: frontend URL (default `http://localhost:5173`)
+
+Admin credentials are stored in MongoDB in the `admins` collection.
+
+Create the first admin account with:
+
+```bash
+pnpm --dir backend run create:admin -- admin@yakdonut.com your-password-here
+```
 
 ## Install dependencies
 
@@ -68,7 +74,7 @@ pnpm dev:client
 ## Admin inbox usage
 
 1. Open `/admin/messages` in browser.
-2. Login with `ADMIN_EMAIL` + `ADMIN_PASSWORD` from `backend/.env`.
+2. Login with the email and password stored in the MongoDB `admins` collection.
 3. Click **Load Messages** to view all contact submissions.
 
 ## Helpful scripts
